@@ -35,7 +35,7 @@ hl.bind("Alt_R", hl.dsp.exec_cmd("voxtype record stop"), { non_consuming = true,
 
 -- App spawns
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("zen-beta"), { description = "Browser" })
-hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("nautilus"), { description = "Files" })
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("luciole"), { description = "Files" })
 hl.bind(mod .. " + SHIFT + D", hl.dsp.exec_cmd("mullvad-exclude vesktop"), { description = "Discord" })
 -- No signal-desktop spawn bind — it double-bound SUPER+SHIFT+S with the
 -- screenshot; Signal autostarts, respawn via launcher.
@@ -68,7 +68,7 @@ hl.bind(meh .. "V", hl.dsp.exec_cmd("zen-beta --private-window"), { description 
 hl.bind(meh .. "Z", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
 hl.bind(meh .. "N", obsidian, { description = "Obsidian" })
 hl.bind(meh .. "C", hl.dsp.exec_cmd("mullvad-exclude vesktop"), { description = "Discord" })
-hl.bind(meh .. "X", hl.dsp.exec_cmd("nautilus"), { description = "Files" })
+hl.bind(meh .. "X", hl.dsp.exec_cmd("luciole"), { description = "Files" })
 
 -- Noctalia
 hl.bind(mod .. " + backslash", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center audio"), { description = "Audio panel" })

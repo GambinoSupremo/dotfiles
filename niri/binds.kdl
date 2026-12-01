@@ -23,7 +23,7 @@ binds {
 
     // === App Spawns ===
     Mod+Shift+B { spawn "zen-beta"; }
-    Mod+Shift+E { spawn "nautilus"; }
+    Mod+Shift+E { spawn "luciole"; }
     Mod+Shift+D { spawn "mullvad-exclude" "vesktop"; }
     Mod+Shift+G { spawn "signal-desktop" "--password-store=gnome-libsecret"; }
     Mod+Shift+O { spawn "obsidian"; }

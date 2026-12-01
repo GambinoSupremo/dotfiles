@@ -43,6 +43,7 @@ window-rule {
 // === File manager ===
 window-rule {
     match app-id=r#"^org\.gnome\.Nautilus$"#
+    match app-id=r#"^dev\.noctalia\.luciole$"#
     opacity 0.95
 }
 
