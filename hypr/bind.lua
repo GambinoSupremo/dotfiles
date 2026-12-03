@@ -55,7 +55,7 @@ local obsidian = summon("md.obsidian.Obsidian", "obsidian")
 hl.bind(mod .. " + SHIFT + O", obsidian, { description = "Obsidian" })
 -- Web apps (nixos-config home/apps/webapps.nix); window class is FFPWA-<id>.
 local function webapp(id) return summon("FFPWA-" .. id, "firefoxpwa site launch " .. id) end
-hl.bind(mod .. " + SHIFT + N", webapp("01M5K770R4RKNSG5FN1DWH0N2M"), { description = "Todoist" })
+hl.bind(mod .. " + SHIFT + N", summon("Lunatask", "lunatask"), { description = "Lunatask" })
 hl.bind(mod .. " + SHIFT + Y", webapp("01M5K7BCQEJQ4BGRNA0T8WVXPA"), { description = "YouTube" })
 hl.bind(mod .. " + SHIFT + M", summon("tutanota-desktop", "tutanota-desktop"), { description = "Mail (Tuta)" })
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick task (Lunatask)" })
