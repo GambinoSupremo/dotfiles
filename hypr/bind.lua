@@ -58,7 +58,7 @@ local function webapp(id) return summon("FFPWA-" .. id, "firefoxpwa site launch 
 hl.bind(mod .. " + SHIFT + N", webapp("01M5K770R4RKNSG5FN1DWH0N2M"), { description = "Todoist" })
 hl.bind(mod .. " + SHIFT + Y", webapp("01M5K7BCQEJQ4BGRNA0T8WVXPA"), { description = "YouTube" })
 hl.bind(mod .. " + SHIFT + M", summon("tutanota-desktop", "tutanota-desktop"), { description = "Mail (Tuta)" })
-hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick reminder (Todoist)" })
+hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick task (Lunatask)" })
 hl.bind(mod .. " + SHIFT + ALT + B", hl.dsp.exec_cmd("zen-beta --private-window"), { description = "Private browser window" })
 hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
 -- Go60 △ + letter sends Ctrl+Alt+Shift+letter (no Super, so keyd's Super+Z/X/C/V stays out of it).
