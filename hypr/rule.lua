@@ -88,7 +88,7 @@ hl.window_rule({
     suppress_event = "activate activatefocus fullscreen maximize fullscreenoutput",
 })
 
--- Keep the main Battle.net window out of sight (Super+Alt+B shows it). Hyprland only.
+-- Keep the main Battle.net window out of sight; it runs on its own (no key to show it).
 hl.window_rule({
     name = "battlenet-hide",
     match = { class = "^steam_app_default$", title = "^Battle\\.net$" },
