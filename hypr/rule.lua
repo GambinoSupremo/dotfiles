@@ -35,10 +35,10 @@ hl.window_rule({
 })
 
 -- Proton with PROTON_ENABLE_WAYLAND=1 names the window after the exe instead
--- (Deadlock is deadlock.exe), so match both. Games open fullscreen; Super+F toggles.
+-- (Deadlock is deadlock.exe), and native Linux games use their own class (dota2).
 hl.window_rule({
     name = "steam-games",
-    match = { class = "^(steam_app_.*|.*\\.exe)$" },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$" },
     monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH silent",
     workspace = "2 silent",
     no_follow_mouse = true,
@@ -61,7 +61,7 @@ hl.window_rule({
 -- Super+Ctrl+arrow to another monitor, lets go.
 hl.window_rule({
     name = "steam-games-confine",
-    match = { class = "^(steam_app_.*|.*\\.exe)$", fullscreen = true },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$", fullscreen = true },
     confine_pointer = true,
 })
 
@@ -72,7 +72,7 @@ hl.window_rule({
 -- "broken" (Proton placeholder) then flips to "Launcher".
 hl.window_rule({
     name = "steam-games-launcher-float",
-    match = { class = "^(steam_app_.*|.*\\.exe)$", title = "^(Launcher|broken)$" },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$", title = "^(Launcher|broken)$" },
     float = true,
     fullscreen = false,
 })
