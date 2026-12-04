@@ -22,11 +22,10 @@ hl.bind(mod .. " + CTRL + Return",
 hl.bind(mod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { description = "App launcher" })
 hl.bind(mod .. " + O", hl.dsp.exec_cmd("noctalia msg panel-toggle omerfuyar/overview:center"), { description = "Workspace overview" })
 hl.bind(mod .. " + SHIFT + space", hl.dsp.exec_cmd("sysmenu"), { description = "System menu" })
-hl.bind(mod .. " + ALT + space", hl.dsp.exec_cmd("sysmenu"), { description = "System menu (alt)" })
 hl.bind(mod .. " + CTRL + SHIFT + space", hl.dsp.exec_cmd("sysmenu style"), { description = "Style menu (theme, font, wallpaper)" })
 hl.bind(mod .. " + SHIFT + slash", hl.dsp.exec_cmd("keybinds"), { description = "Keybindings" })
-hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd("theme"), { description = "Theme picker" })
-hl.bind(mod .. " + CTRL + T", hl.dsp.exec_cmd("theme next"), { description = "Next theme" })
+hl.bind(mod .. " + ALT + T", hl.dsp.exec_cmd("theme"), { description = "Theme picker" })
+hl.bind(mod .. " + ALT + SHIFT + T", hl.dsp.exec_cmd("theme next"), { description = "Next theme" })
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("voxtype record toggle"), { description = "Dictation (start/stop)" })
 -- Hold Right Alt to dictate, release to type it (Hyprland only). Using it as a modifier
 -- starts a short recording too.
@@ -61,14 +60,6 @@ hl.bind(mod .. " + SHIFT + M", summon("tutanota-desktop", "tutanota-desktop"), {
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick task (Lunatask)" })
 hl.bind(mod .. " + SHIFT + ALT + B", hl.dsp.exec_cmd("zen-beta --private-window"), { description = "Private browser window" })
 hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
--- Go60 △ + letter sends Ctrl+Alt+Shift+letter (no Super, so keyd's Super+Z/X/C/V stays out of it).
-local meh = "CTRL + ALT + SHIFT + "
-hl.bind(meh .. "B", hl.dsp.exec_cmd("zen-beta"), { description = "Browser" })
-hl.bind(meh .. "V", hl.dsp.exec_cmd("zen-beta --private-window"), { description = "Private browser window" })
-hl.bind(meh .. "Z", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
-hl.bind(meh .. "N", obsidian, { description = "Obsidian" })
-hl.bind(meh .. "C", hl.dsp.exec_cmd("mullvad-exclude vesktop"), { description = "Discord" })
-hl.bind(meh .. "X", hl.dsp.exec_cmd("luciole"), { description = "Files" })
 
 -- Noctalia
 hl.bind(mod .. " + backslash", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center audio"), { description = "Audio panel" })
@@ -83,12 +74,9 @@ hl.bind(mod .. " + CTRL + comma", hl.dsp.exec_cmd([[sh -c 'if noctalia msg notif
 
 -- Screenshots
 -- sysmenu (nixos-config home/desktop/menu.nix) adds an Edit button to the toast.
-hl.bind("ALT + SHIFT + S", hl.dsp.exec_cmd("sysmenu capture 'Region to clipboard'"), { description = "Screenshot region to clipboard" })
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sysmenu capture"), { description = "Capture menu" })
 -- Noctalia region capture (freezes screen) → Satty annotate; Enter copies, Ctrl+S saves.
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { description = "Screenshot region + annotate" })
 hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { description = "Screenshot region + annotate" })
--- Go60 Window+G; the Mac uses the same chord for its markup screenshot.
-hl.bind("CTRL + ALT + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { description = "Screenshot region + annotate" })
 
 -- Screen zoom around the cursor (`zoom` script in nixos-config capture-tools.nix).
 hl.bind(mod .. " + ALT + equal", hl.dsp.exec_cmd("zoom in"), { repeating = true, description = "Zoom in" })
@@ -161,8 +149,8 @@ hl.bind(mod .. " + CTRL + Right", hl.dsp.focus({ monitor = "r" }))
 hl.bind(mod .. " + CTRL + H", hl.dsp.focus({ monitor = "l" }), { description = "Focus left monitor (or arrows)" })
 hl.bind(mod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }), { description = "Focus right monitor" })
 
--- Hyprland only: Mango and Niri don't have this one (nixos-config home/desktop/philips-input.nix).
-hl.bind(mod .. " + ALT + I", hl.dsp.exec_cmd("philips-input"), { description = "Switch Philips input (Linux/work Mac)" })
+-- Philips DP/HDMI flip, same key in Umbriel (nixos-config home/desktop/philips-input.nix).
+hl.bind(mod .. " + CTRL + I", hl.dsp.exec_cmd("philips-input"), { description = "Switch Philips input (Linux/work Mac)" })
 
 -- Workspace navigation on current monitor
 hl.bind(mod .. " + CTRL + Up", hl.dsp.focus({ workspace = "m-1" }))
@@ -184,8 +172,7 @@ hl.bind(mod .. " + CTRL + SHIFT + J", hl.dsp.window.move({ workspace = "m+1", fo
 hl.bind(mod .. " + W", hl.dsp.window.float(), { description = "Toggle floating" })
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), { description = "Fullscreen" })
 hl.bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), { description = "Maximize" })
-hl.bind(mod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudotile" })
-hl.bind(mod .. " + SHIFT + G", hl.dsp.window.pin(), { description = "Pin window on all workspaces" }) -- closest stock equivalent to Mango's global-ish visibility
+hl.bind(mod .. " + P", hl.dsp.window.pin(), { description = "Pin window on all workspaces" }) -- closest stock equivalent to Mango's global-ish visibility
 
 -- Window groups (tabbed stack): Mod+G toggles, Mod+Alt+HJKL moves in/out.
 local function groupMove(dir)
@@ -228,7 +215,7 @@ hl.bind("ALT + SHIFT + Z", hl.dsp.window.move({ workspace = "special:scratchpad"
 
 -- Hyprland only: Mango and Niri don't hide Battle.net.
 -- An empty layer would swallow any window opened while it shows, so only toggle when something's there.
-hl.bind(mod .. " + ALT + B", function()
+hl.bind(mod .. " + SHIFT + W", function()
     for _, w in ipairs(hl.get_windows()) do
         if w.workspace and w.workspace.name == "special:battlenet" then
             return hl.dispatch(hl.dsp.workspace.toggle_special("battlenet"))
