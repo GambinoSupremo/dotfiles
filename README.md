@@ -1,17 +1,15 @@
 # dotfiles
 
-Configs for a Wayland desktop: Hyprland (primary), MangoWM and Niri,
-Noctalia shell, Ghostty. NixOS-first: consumed
-as a flake input of
+Hyprland, Ghostty and shell settings for my Wayland desktop. I use Umbriel
+daily and keep its configuration in
 [nixos-config](https://github.com/GambinoSupremo/nixos-config), which
 deploys parts of it at build time.
 
 ## What is deployed where
 
 - **Deployed by NixOS** (copied by nixos-config `home/desktop/dotfiles.nix`,
-  symlinked into `~/.config`): `mango/`, `niri/`, `hypr/`, `ghostty/`. nixos-config also
-  writes `hypr/hyprland.conf` (fallback) and `hypr/nixos.lua` when the
-  overview plugin is enabled (currently disabled).
+  symlinked into `~/.config`) are `hypr/` and `ghostty/`. Mango and Niri are
+  deployed only when enabled. NixOS also supplies the fallback `hypr/hyprland.conf`.
   Also consumed by NixOS: `starship/` (merged, not symlinked) and
   `fish/conf.d/shared.fish` (symlinked into `~/.config/fish/conf.d/`; on macOS,
   link the whole `fish/` directory to `~/.config/fish`). Wallpapers
@@ -43,14 +41,11 @@ Hyprland's `.luarc.json` points Lua tooling at the installed NixOS API stubs.
 
 ## Ground rules
 
-- `hypr/autostart.lua` carries a header warning: nixos-config patches two of
-  its lines by **exact text**. Rewording them fails that build on purpose —
-  edit both repos together.
-- Compositor and terminal edits reach the desktop after push and
-  `nix flake update dotfiles` + rebuild. Neovim uses the live checkout above.
-- Keybinds are one scheme: `niri/binds.kdl`, `hypr/bind.lua` and
-  `mango/bind.conf` mirror each other (Mod=focus, +Shift=move window, +Ctrl=workspace/monitor,
-  +Ctrl+Shift=carry across, Mod+Shift+1..6 = carry to workspace). Change all three or note the divergence in the file.
+- `hypr/autostart.lua` runs `hypr-session-bootstrap` from nixos-config.
+- `apply` builds and publishes changes and refreshes the dotfiles pin.
+  Neovim uses the live checkout above.
+- Keep shared shortcuts in `hypr/bind.lua` and nixos-config's
+  `home/desktop/umbriel/config.toml` in sync. Mango and Niri are paused.
   Mod+1..6 are per monitor everywhere (hypr: Alienware 1-6, Philips 11-16
   named 1-6). Hyprland layouts switch per workspace via `hypr/layouts.lua`
   (Mod+Ctrl+A/S/D pick tile/scroller/dwindle; choices saved in `~/.local/state/hypr/layouts.lua`).
