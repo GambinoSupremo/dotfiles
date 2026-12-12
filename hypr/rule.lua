@@ -209,14 +209,14 @@ hl.window_rule({
 -- Per-app opacity (focused / unfocused), same values as niri/windowrules.kdl.
 hl.window_rule({
     name = "app-opacity",
-    match = { class = "^(signal|vesktop|sone|spotify|cider|obsidian)$" },
+    match = { class = "^(signal|vesktop|sone|spotify|obsidian)$" },
     opacity = "0.95 0.90",
 })
 
 -- Browsers fully opaque (overrides global inactive_opacity): translucent video looks wrong on the OLED.
 hl.window_rule({
     name = "browser-opaque",
-    match = { class = "^(zen-beta|org\\.ladybird\\.Ladybird)$" },
+    match = { class = "^zen-beta$" },
     opacity = "1.0 override 1.0 override",
 })
 
