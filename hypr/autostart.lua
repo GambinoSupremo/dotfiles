@@ -1,10 +1,6 @@
--- Autostart — mirrors mango/autostart.conf. NixOS patches this file
--- (home/desktop/dotfiles.nix seds match exact lines; rewording a matched line breaks the build).
-
 hl.on("hyprland.start", function()
-    -- Import env for portals and user services
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    -- NixOS imports the session environment and starts dependent services.
+    hl.exec_cmd("hypr-session-bootstrap")
 
     -- Prefer the Hyprland portal stack; normally systemd/dbus activation should handle it.
     -- Do NOT manually start xdg-desktop-portal-wlr for this profile.
