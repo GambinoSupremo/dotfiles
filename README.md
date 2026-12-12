@@ -53,13 +53,12 @@ Hyprland's `.luarc.json` points Lua tooling at the installed NixOS API stubs.
   Ctrl+Z / Shift+Delete / Ctrl+Insert / Shift+Insert before any compositor
   sees them, even with Shift/Ctrl/Alt held. Never bind Super with Z, X, C or V.
 - `nvim/lua/plugins/dankcolors.lua` is hand-curated — never regenerate.
-- Monitor identity: niri uses identity strings, hypr EDID descriptions, mango
-  monitor models — never port names (the DP-N index flips between boots).
+- NixOS generates `hypr/displays.lua` from `nixos/hosts/desktop/displays.nix`.
+  Match by monitor identity because port numbers change between boots.
 - Colour: everything is SDR (sRGB). HDR is switched off on the AW3423DW,
   including for fullscreen games.
 - VRR is off on the Alienware in hypr (`vrr=0`): with the RX 9070 XT its
-  G-SYNC module stutters every fullscreen game. Mango (enabled) and Niri
-  (disabled) have VRR off too.
+  G-SYNC module stutters every fullscreen game. Mango and Niri are paused.
 - Noctalia runtime files (`mango/noctalia.conf`, `niri/noctalia.kdl`,
   `ghostty/themes/noctalia`, `hypr/noctalia.lua` on NixOS) are generated or
   overwritten by Noctalia — treat repo copies as seeds, not sources of truth.
