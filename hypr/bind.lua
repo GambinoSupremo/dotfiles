@@ -1,4 +1,6 @@
--- Keybinds — mirrors niri/binds.kdl. NixOS deploys this file unchanged.
+local displays = require("displays")
+
+-- Shared shortcuts follow the Umbriel configuration.
 
 local mod = "SUPER"
 
@@ -217,7 +219,7 @@ hl.bind("ALT + SHIFT + Z", hl.dsp.window.move({ workspace = "special:scratchpad"
 -- the Philips 11-16 (named 1-6, see workspaces.lua).
 local function onMonitor(i)
     local m = hl.get_active_monitor()
-    local philips = m and m.description and m.description:find("PHL 278E1", 1, true)
+    local philips = m and m.description and m.description:find(displays.sideModel, 1, true)
     return tostring((philips and 10 or 0) + i)
 end
 

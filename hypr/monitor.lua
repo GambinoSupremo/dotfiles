@@ -1,10 +1,12 @@
+local displays = require("displays")
+
 -- Match monitors by EDID; positions are logical pixels after scaling.
 -- HDR is off everywhere (SDR only).
 
 local BAR_TOP = 0
 
 hl.monitor({
-	output = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH",
+	output = displays.main,
 	mode = "3440x1440@174",
 	position = "0x0",
 	scale = 1,
@@ -22,7 +24,7 @@ hl.monitor({
 })
 
 hl.monitor({
-	output = "desc:Philips Consumer Electronics Company PHL 278E1 0x0000065F",
+	output = displays.side,
 	mode = "3840x2160@60",
 	position = "3440x0",
 	scale = 1.5,

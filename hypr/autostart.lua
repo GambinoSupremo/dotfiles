@@ -1,3 +1,5 @@
+local displays = require("displays")
+
 hl.on("hyprland.start", function()
     -- NixOS imports the session environment and starts dependent services.
     hl.exec_cmd("hypr-session-bootstrap")
@@ -10,7 +12,7 @@ hl.on("hyprland.start", function()
 
     -- Set X11 primary output for older XWayland fullscreen apps / some Steam titles
     -- xrandr needs the connector name, so resolve the Alienware's at runtime.
-    hl.exec_cmd([[bash -lc 'sleep 2 && out=$(hyprctl monitors -j | jq -r --arg m "Dell AW3423DW" ".[] | select(.model == \$m) | .name") && xrandr --output "$out" --primary']])
+    hl.exec_cmd(([[bash -lc 'sleep 2 && out=$(hyprctl monitors -j | jq -r --arg m %q ".[] | select(.model == \$m) | .name") && xrandr --output "$out" --primary']]):format(displays.mainModel))
 
     -- Shell / clipboard. Noctalia is started by its systemd user service
     -- (noctalia.service); launching it here too raced the service into start-limit-hit.

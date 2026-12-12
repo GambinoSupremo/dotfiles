@@ -1,3 +1,5 @@
+local displays = require("displays")
+
 -- Workspace pinning + default layouts (layouts.lua switches them at runtime).
 -- Monitors matched by EDID description (same strings as monitor.lua).
 
@@ -5,7 +7,7 @@
 
 hl.workspace_rule({
     workspace = "1",
-    monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH",
+    monitor = displays.main,
     default = true,
     persistent = true,
     layout = "dwindle",
@@ -14,7 +16,7 @@ hl.workspace_rule({
 -- Games. Scroller again on 0.57 (0.56 dropped the cursor lock, Hyprland#16326).
 hl.workspace_rule({
     workspace = "2",
-    monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH",
+    monitor = displays.main,
     persistent = true,
     layout = "scrolling",
     layout_opts = { direction = "right" },
@@ -22,7 +24,7 @@ hl.workspace_rule({
 
 hl.workspace_rule({
     workspace = "3",
-    monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH",
+    monitor = displays.main,
     persistent = true,
     layout = "dwindle",
 })
@@ -32,7 +34,7 @@ hl.workspace_rule({
 for i = 1, 6 do
     hl.workspace_rule({
         workspace = tostring(10 + i),
-        monitor = "desc:Philips Consumer Electronics Company PHL 278E1 0x0000065F",
+        monitor = displays.side,
         default_name = tostring(i),
         default = i == 1 or nil,
         persistent = i <= 3 or nil,
@@ -64,7 +66,7 @@ end)
 for i = 4, 6 do
     hl.workspace_rule({
         workspace = tostring(i),
-        monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH",
+        monitor = displays.main,
     })
 end
 

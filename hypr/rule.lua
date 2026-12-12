@@ -1,3 +1,5 @@
+local displays = require("displays")
+
 -- Rule ordering matters in Hyprland.
 
 -- Floating Ghostty helper terminal
@@ -28,7 +30,7 @@ hl.window_rule({
 hl.window_rule({
     name = "steam-main",
     match = { class = "^steam$" },
-    monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH silent",
+    monitor = displays.main .. " silent",
     workspace = "2 silent",
     no_follow_mouse = true,
     suppress_event = "maximize",
@@ -39,7 +41,7 @@ hl.window_rule({
 hl.window_rule({
     name = "steam-games",
     match = { class = "^(steam_app_.*|.*\\.exe|dota2)$" },
-    monitor = "desc:Dell Inc. Dell AW3423DW #tBszGDAYBQUH silent",
+    monitor = displays.main .. " silent",
     workspace = "2 silent",
     no_follow_mouse = true,
     tile = true, -- Wayland games can ask to float
