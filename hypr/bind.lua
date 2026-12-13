@@ -60,6 +60,7 @@ hl.bind(mod .. " + SHIFT + N", summon("Lunatask", "lunatask"), { description = "
 hl.bind(mod .. " + SHIFT + Y", webapp("01M5K7BCQEJQ4BGRNA0T8WVXPA"), { description = "YouTube" })
 hl.bind(mod .. " + SHIFT + M", summon("tutanota-desktop", "tutanota-desktop"), { description = "Mail (Tuta)" })
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick task (Lunatask)" })
+hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd("quick-thought"), { description = "Quick thought (Obsidian)" })
 hl.bind(mod .. " + SHIFT + ALT + B", hl.dsp.exec_cmd("zen-beta --private-window"), { description = "Private browser window" })
 hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
 
