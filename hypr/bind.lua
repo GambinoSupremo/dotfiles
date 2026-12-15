@@ -62,7 +62,7 @@ hl.bind(mod .. " + SHIFT + M", summon("tutanota-desktop", "tutanota-desktop"), {
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("remind"), { description = "Quick task (Lunatask)" })
 hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd("quick-thought"), { description = "Quick thought (Obsidian)" })
 hl.bind(mod .. " + SHIFT + ALT + B", hl.dsp.exec_cmd("zen-beta --private-window"), { description = "Private browser window" })
-hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
+hl.bind(mod .. " + SHIFT + H", hl.dsp.exec_cmd("zeditor"), { description = "Zed" })
 
 -- Noctalia
 hl.bind(mod .. " + backslash", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center audio"), { description = "Audio panel" })
@@ -92,10 +92,10 @@ hl.bind(mod .. " + Right", hl.dsp.focus({ direction = "r" }))
 hl.bind(mod .. " + Up", hl.dsp.focus({ direction = "u" }))
 hl.bind(mod .. " + Down", hl.dsp.focus({ direction = "d" }))
 
-hl.bind(mod .. " + H", hl.dsp.focus({ direction = "l" }), { description = "Focus left (or arrows)" })
+hl.bind(mod .. " + J", hl.dsp.focus({ direction = "l" }), { description = "Focus left (or arrows)" })
 hl.bind(mod .. " + L", hl.dsp.focus({ direction = "r" }), { description = "Focus right" })
-hl.bind(mod .. " + K", hl.dsp.focus({ direction = "u" }), { description = "Focus up" })
-hl.bind(mod .. " + J", hl.dsp.focus({ direction = "d" }), { description = "Focus down" })
+hl.bind(mod .. " + I", hl.dsp.focus({ direction = "u" }), { description = "Focus up" })
+hl.bind(mod .. " + K", hl.dsp.focus({ direction = "d" }), { description = "Focus down" })
 
 -- Carry (Super+Shift+dir). Dwindle: swap with the window there; if none, re-stack
 -- with the neighbour (J = go under it, L = go beside it); past the edge, next monitor.
@@ -134,42 +134,42 @@ local function carry(dir)
 end
 
 local dirs = {
-    { "H", "Left", "l", "left" }, { "J", "Down", "d", "down" },
-    { "K", "Up", "u", "up" }, { "L", "Right", "r", "right" },
+    { "J", "Left", "l", "left" }, { "K", "Down", "d", "down" },
+    { "I", "Up", "u", "up" }, { "L", "Right", "r", "right" },
 }
 for _, d in ipairs(dirs) do
     hl.bind(mod .. " + SHIFT + " .. d[2], function() carry(d[3]) end)
     hl.bind(mod .. " + SHIFT + " .. d[1], function() carry(d[3]) end,
-        { description = "Carry window " .. d[4] .. " (J under, K over; or arrows)" })
+        { description = "Carry window " .. d[4] .. " (K under, I over; or arrows)" })
 end
 
--- Flip the focused split between side-by-side and stacked (dwindle); Super+Shift+J/K does it too
+-- Flip the focused split between side-by-side and stacked (dwindle); Super+Shift+K/I does it too
 hl.bind(mod .. " + T", hl.dsp.layout("togglesplit"), { description = "Flip split direction" })
 
 -- Monitor focus
 hl.bind(mod .. " + CTRL + Left", hl.dsp.focus({ monitor = "l" }))
 hl.bind(mod .. " + CTRL + Right", hl.dsp.focus({ monitor = "r" }))
-hl.bind(mod .. " + CTRL + H", hl.dsp.focus({ monitor = "l" }), { description = "Focus left monitor (or arrows)" })
+hl.bind(mod .. " + CTRL + J", hl.dsp.focus({ monitor = "l" }), { description = "Focus left monitor (or arrows)" })
 hl.bind(mod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }), { description = "Focus right monitor" })
 
 -- Philips DP/HDMI flip, same key in Umbriel (nixos-config home/desktop/philips-input.nix).
-hl.bind(mod .. " + CTRL + I", hl.dsp.exec_cmd("philips-input"), { description = "Switch Philips input (Linux/work Mac)" })
+hl.bind(mod .. " + CTRL + H", hl.dsp.exec_cmd("philips-input"), { description = "Switch Philips input (Linux/work Mac)" })
 
 -- Workspace navigation on current monitor
 hl.bind(mod .. " + CTRL + Up", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mod .. " + CTRL + Down", hl.dsp.focus({ workspace = "m+1" }))
-hl.bind(mod .. " + CTRL + K", hl.dsp.focus({ workspace = "m-1" }), { description = "Previous workspace (or arrows)" })
-hl.bind(mod .. " + CTRL + J", hl.dsp.focus({ workspace = "m+1" }), { description = "Next workspace" })
+hl.bind(mod .. " + CTRL + I", hl.dsp.focus({ workspace = "m-1" }), { description = "Previous workspace (or arrows)" })
+hl.bind(mod .. " + CTRL + K", hl.dsp.focus({ workspace = "m+1" }), { description = "Next workspace" })
 
 -- Carry window to the other monitor (H/L) or workspace (K/J); you go with it
 hl.bind(mod .. " + CTRL + SHIFT + Left", hl.dsp.window.move({ monitor = "l", follow = true }))
 hl.bind(mod .. " + CTRL + SHIFT + Right", hl.dsp.window.move({ monitor = "r", follow = true }))
-hl.bind(mod .. " + CTRL + SHIFT + H", hl.dsp.window.move({ monitor = "l", follow = true }), { description = "Carry window to left monitor (or arrows)" })
+hl.bind(mod .. " + CTRL + SHIFT + J", hl.dsp.window.move({ monitor = "l", follow = true }), { description = "Carry window to left monitor (or arrows)" })
 hl.bind(mod .. " + CTRL + SHIFT + L", hl.dsp.window.move({ monitor = "r", follow = true }), { description = "Carry window to right monitor" })
 hl.bind(mod .. " + CTRL + SHIFT + Up", hl.dsp.window.move({ workspace = "m-1", follow = true }))
 hl.bind(mod .. " + CTRL + SHIFT + Down", hl.dsp.window.move({ workspace = "m+1", follow = true }))
-hl.bind(mod .. " + CTRL + SHIFT + K", hl.dsp.window.move({ workspace = "m-1", follow = true }), { description = "Carry window to previous workspace (or arrows)" })
-hl.bind(mod .. " + CTRL + SHIFT + J", hl.dsp.window.move({ workspace = "m+1", follow = true }), { description = "Carry window to next workspace" })
+hl.bind(mod .. " + CTRL + SHIFT + I", hl.dsp.window.move({ workspace = "m-1", follow = true }), { description = "Carry window to previous workspace (or arrows)" })
+hl.bind(mod .. " + CTRL + SHIFT + K", hl.dsp.window.move({ workspace = "m+1", follow = true }), { description = "Carry window to next workspace" })
 
 -- Window states
 hl.bind(mod .. " + W", hl.dsp.window.float(), { description = "Toggle floating" })
@@ -177,7 +177,7 @@ hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), { desc
 hl.bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), { description = "Maximize" })
 hl.bind(mod .. " + P", hl.dsp.window.pin(), { description = "Pin window on all workspaces" }) -- closest stock equivalent to Mango's global-ish visibility
 
--- Window groups (tabbed stack): Mod+G toggles, Mod+Alt+HJKL moves in/out.
+-- Window groups (tabbed stack): Mod+G toggles, Mod+Alt+IJKL moves in/out.
 local function groupMove(dir)
     local w = hl.get_active_window()
     if w and w.group then
@@ -189,10 +189,10 @@ end
 hl.bind(mod .. " + G", hl.dsp.group.toggle(), { description = "Toggle window group (tabs)" })
 hl.bind(mod .. " + Tab", hl.dsp.group.next(), { description = "Next tab in group" })
 hl.bind(mod .. " + SHIFT + Tab", hl.dsp.group.prev(), { description = "Previous tab in group" })
-hl.bind(mod .. " + ALT + H", function() groupMove("l") end, { description = "Move window into/out of group left" })
+hl.bind(mod .. " + ALT + J", function() groupMove("l") end, { description = "Move window into/out of group left" })
 hl.bind(mod .. " + ALT + L", function() groupMove("r") end, { description = "Move window into/out of group right" })
-hl.bind(mod .. " + ALT + K", function() groupMove("u") end, { description = "Move window into/out of group up" })
-hl.bind(mod .. " + ALT + J", function() groupMove("d") end, { description = "Move window into/out of group down" })
+hl.bind(mod .. " + ALT + I", function() groupMove("u") end, { description = "Move window into/out of group up" })
+hl.bind(mod .. " + ALT + K", function() groupMove("d") end, { description = "Move window into/out of group down" })
 
 -- Alt-tab style window cycling
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { description = "Cycle windows" })
