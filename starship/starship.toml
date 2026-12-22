@@ -21,7 +21,7 @@ format = "[ $status$symbol]($style)"
 disabled = false
 format = "[$symbol ]($style)"
 #style = "bg:bright-purple fg:black"
-style = "bg:purple fg:#11131a"
+style = "bg:purple fg:black"
 
 [os.symbols]
 Alpine = "󰢛"
@@ -53,7 +53,7 @@ format = "[ 󱑍 $time ]($style)"
 
 [directory]
 format = "[ $path ]($style)"
-style = "fg:#11131a bg:cyan"
+style = "fg:black bg:cyan"
 home_symbol = "~"
 truncation_symbol = "…/"
 truncate_to_repo = false
@@ -62,17 +62,17 @@ read_only = ""
 [git_branch]
 format = "[| $symbol$branch]($style)"
 symbol = "  "
-style = "fg:#11131a bg:cyan"
+style = "fg:black bg:cyan"
 
 [git_status]
 # Show only if there is status output
 format = "([$all_status]($style))"
-style = "fg:purple bg:cyan"
+style = "fg:black bg:cyan"
 
 [git_metrics]
 format = "([ +$added]($added_style))([ -$deleted]($deleted_style))"
 only_nonzero_diffs = true
-added_style = "fg:#11131a bg:cyan"
+added_style = "fg:black bg:cyan"
 deleted_style = "fg:black bg:cyan"
 disabled = false
 
