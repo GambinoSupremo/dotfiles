@@ -28,11 +28,11 @@ hl.bind(mod .. " + CTRL + SHIFT + space", hl.dsp.exec_cmd("sysmenu style"), { de
 hl.bind(mod .. " + SHIFT + slash", hl.dsp.exec_cmd("keybinds"), { description = "Keybindings" })
 hl.bind(mod .. " + ALT + T", hl.dsp.exec_cmd("theme"), { description = "Theme picker" })
 hl.bind(mod .. " + ALT + SHIFT + T", hl.dsp.exec_cmd("theme next"), { description = "Next theme" })
-hl.bind(mod .. " + D", hl.dsp.exec_cmd("voxtype record toggle"), { description = "Dictation (start/stop)" })
+hl.bind(mod .. " + D", hl.dsp.exec_cmd("dictate toggle"), { description = "Dictation (start/stop)" })
 -- Hold Right Alt to dictate, release to type it (Hyprland only). Using it as a modifier
 -- starts a short recording too.
-hl.bind("Alt_R", hl.dsp.exec_cmd("voxtype record start"), { non_consuming = true, description = "Dictation (hold Right Alt)" })
-hl.bind("Alt_R", hl.dsp.exec_cmd("voxtype record stop"), { non_consuming = true, release = true })
+hl.bind("Alt_R", hl.dsp.exec_cmd("dictate start"), { non_consuming = true, description = "Dictation (hold Right Alt)" })
+hl.bind("Alt_R", hl.dsp.exec_cmd("dictate stop"), { non_consuming = true, release = true })
 
 -- App spawns
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("zen-beta"), { description = "Browser" })
