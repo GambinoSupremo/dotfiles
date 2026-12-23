@@ -8,8 +8,7 @@ deploys parts of it at build time.
 ## What is deployed where
 
 - **Deployed by NixOS** (copied by nixos-config `home/desktop/dotfiles.nix`,
-  symlinked into `~/.config`) are `hypr/` and `ghostty/`. Mango and Niri are
-  deployed only when enabled. NixOS also supplies the fallback `hypr/hyprland.conf`.
+  symlinked into `~/.config`) are `hypr/` and `ghostty/`. NixOS also supplies the fallback `hypr/hyprland.conf`.
   Also consumed by NixOS: `starship/` (merged, not symlinked) and
   `fish/conf.d/shared.fish` (symlinked into `~/.config/fish/conf.d/`; on macOS,
   link the whole `fish/` directory to `~/.config/fish`). Wallpapers
@@ -26,8 +25,8 @@ deploys parts of it at build time.
 | Monitor resolution, scale, HDR | `hypr/monitor.lua` |
 | Workspace assignments | `hypr/workspaces.lua` |
 | Layout switching | `hypr/layouts.lua` |
-| Shortcuts | `hypr/bind.lua`, `mango/bind.conf`, `niri/binds.kdl` |
-| Window rules | `hypr/rule.lua`, `mango/rule.conf`, `niri/windowrules.kdl` |
+| Shortcuts | `hypr/bind.lua` |
+| Window rules | `hypr/rule.lua` |
 | Terminal | `ghostty/config` |
 | Shell (Fish) | `fish/conf.d/shared.fish`, `fish/config.fish` |
 | Prompt | `starship/starship.toml` |
@@ -45,7 +44,7 @@ Hyprland's `.luarc.json` points Lua tooling at the installed NixOS API stubs.
 - `apply` builds and publishes changes and refreshes the dotfiles pin.
   Neovim uses the live checkout above.
 - Keep shared shortcuts in `hypr/bind.lua` and nixos-config's
-  `home/desktop/umbriel/config.toml` in sync. Mango and Niri are paused.
+  `home/desktop/umbriel/config.toml` in sync.
   Mod+1..6 are per monitor everywhere (hypr: Alienware 1-6, Philips 11-16
   named 1-6). Hyprland layouts switch per workspace via `hypr/layouts.lua`
   (Mod+Ctrl+A/S/D pick tile/scroller/dwindle; choices saved in `~/.local/state/hypr/layouts.lua`).
@@ -58,7 +57,6 @@ Hyprland's `.luarc.json` points Lua tooling at the installed NixOS API stubs.
 - Colour: these sessions are SDR (sRGB), including fullscreen games. Only
   Umbriel, configured in nixos-config, uses HDR.
 - VRR is off on the Alienware in hypr (`vrr=0`): with the RX 9070 XT its
-  G-SYNC module stutters every fullscreen game. Mango and Niri are paused.
-- Noctalia runtime files (`mango/noctalia.conf`, `niri/noctalia.kdl`,
-  `ghostty/themes/noctalia`, `hypr/noctalia.lua` on NixOS) are generated or
+  G-SYNC module stutters every fullscreen game.
+- Noctalia runtime files (`ghostty/themes/noctalia`, `hypr/noctalia.lua` on NixOS) are generated or
   overwritten by Noctalia — treat repo copies as seeds, not sources of truth.

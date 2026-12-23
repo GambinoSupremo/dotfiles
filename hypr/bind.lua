@@ -75,10 +75,8 @@ hl.bind(mod .. " + SHIFT + comma", hl.dsp.exec_cmd("noctalia msg notification-cl
 hl.bind(mod .. " + CTRL + comma", hl.dsp.exec_cmd([[sh -c 'if noctalia msg notification-dnd-status | grep -qx on; then noctalia msg notification-dnd-set off; noctalia msg notification-show "Do not disturb" off; else noctalia msg notification-show "Do not disturb" on; sleep 1.6; noctalia msg notification-dnd-set on; fi']]), { description = "Do not disturb" })
 
 -- Screenshots
--- sysmenu (nixos-config home/desktop/menu.nix) adds an Edit button to the toast.
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sysmenu capture"), { description = "Capture menu" })
--- Noctalia region capture (freezes screen) → Satty annotate; Enter copies, Ctrl+S saves.
-hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { description = "Screenshot region + annotate" })
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --copy-to-clipboard --no-pipe-to-command"), { description = "Copy a screenshot region" })
+hl.bind("Print", hl.dsp.exec_cmd("sysmenu capture"), { description = "Capture menu" })
 
 -- Screen zoom around the cursor (`zoom` script in nixos-config capture-tools.nix).
 hl.bind(mod .. " + ALT + equal", hl.dsp.exec_cmd("zoom in"), { repeating = true, description = "Zoom in" })
@@ -238,7 +236,6 @@ local layouts = require("layouts")
 hl.bind(mod .. " + CTRL + A", function() layouts.set("tile") end, { description = "Tile layout" })
 hl.bind(mod .. " + CTRL + S", function() layouts.set("scroller") end, { description = "Scroller layout" })
 hl.bind(mod .. " + CTRL + D", function() layouts.set("dwindle") end, { description = "Dwindle layout" })
--- Hyprland only (Mango/Niri have no floating layout).
 hl.bind(mod .. " + CTRL + F", function() layouts.set("float") end, { description = "Floating layout" })
 
 -- Mouse wheel workspace cycling (matches Hyprland's own default example:
@@ -259,7 +256,7 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 
 -- Numpad 3 (QK75 knob press, remapped by keyd) toggles Discord mute, even in games.
--- code:89 matches with NumLock on or off. Hyprland only: niri/Mango can't send keys to a window.
+-- code:89 matches with NumLock on or off.
 hl.bind("code:89", hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = "m", window = "class:vesktop" }))
 
 -- Numpad 0 (Caps Lock, remapped by keyd) is in-game push-to-talk. While it's held, mute Discord's copy
