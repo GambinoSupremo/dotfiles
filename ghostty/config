@@ -9,7 +9,7 @@ font-size = 12
 config-file = ?~/.config/ghostty/font
 
 # Window
-background-opacity = 0.8
+background-opacity = 0.95
 # Requests blur on KWin/KineticWE; Hyprland ignores it (blurs via its own config).
 background-blur = true
 # Single-instance mode reuses one GTK app/process for every Mod+Return spawn;
