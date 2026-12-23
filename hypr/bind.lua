@@ -72,7 +72,7 @@ hl.bind(mod .. " + ALT + R", hl.dsp.exec_cmd("systemctl --user restart noctalia.
 -- Notifications (Hyprland only): act on the newest, clear, Do Not Disturb.
 hl.bind(mod .. " + comma", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"), { description = "Open newest notification" })
 hl.bind(mod .. " + SHIFT + comma", hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { description = "Clear notifications" })
-hl.bind(mod .. " + CTRL + comma", hl.dsp.exec_cmd([[sh -c 'if noctalia msg notification-dnd-status | grep -qx on; then noctalia msg notification-dnd-set off; noctalia msg notification-show "Do not disturb" off; else noctalia msg notification-show "Do not disturb" on; sleep 1.6; noctalia msg notification-dnd-set on; fi']]), { description = "Do not disturb" })
+hl.bind(mod .. " + CTRL + comma", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"), { description = "Do not disturb" })
 
 -- Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --copy-to-clipboard --no-pipe-to-command"), { description = "Copy a screenshot region" })
