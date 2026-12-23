@@ -55,8 +55,8 @@ Hyprland's `.luarc.json` points Lua tooling at the installed NixOS API stubs.
 - `nvim/lua/plugins/dankcolors.lua` is hand-curated — never regenerate.
 - NixOS generates `hypr/displays.lua` from `nixos/hosts/desktop/displays.nix`.
   Match by monitor identity because port numbers change between boots.
-- Colour: everything is SDR (sRGB). HDR is switched off on the AW3423DW,
-  including for fullscreen games.
+- Colour: these sessions are SDR (sRGB), including fullscreen games. Only
+  Umbriel, configured in nixos-config, uses HDR.
 - VRR is off on the Alienware in hypr (`vrr=0`): with the RX 9070 XT its
   G-SYNC module stutters every fullscreen game. Mango and Niri are paused.
 - Noctalia runtime files (`mango/noctalia.conf`, `niri/noctalia.kdl`,

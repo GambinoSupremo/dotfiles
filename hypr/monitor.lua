@@ -1,7 +1,7 @@
 local displays = require("displays")
 
 -- Match monitors by EDID; positions are logical pixels after scaling.
--- HDR is off everywhere (SDR only).
+-- HDR is off in Hyprland (SDR only).
 
 local BAR_TOP = 0
 
