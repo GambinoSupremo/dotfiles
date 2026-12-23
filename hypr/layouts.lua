@@ -1,4 +1,4 @@
--- Mango-style layouts per workspace. Super+Ctrl+A/S/D/F jump (M.cycle has no key).
+-- Mango-style layouts per workspace. Super+Ctrl+A/S/D/F jump.
 -- Choices are saved to ~/.local/state/hypr/layouts.lua so config reloads (Noctalia's
 -- wallpaper theme) keep them. Built-in layouts only: registering a Lua layout makes every
 -- reload rebuild non-default workspaces, which drops fullscreen windows.
@@ -17,8 +17,7 @@ local LAYOUTS = {
     { key = "float", label = "Floating", layout = "dwindle", float = true },
 }
 local BY_KEY = {}
-for i, l in ipairs(LAYOUTS) do
-    l.index = i
+for _, l in ipairs(LAYOUTS) do
     BY_KEY[l.key] = l
 end
 
@@ -102,16 +101,6 @@ function M.set(key)
     state[ws] = key
     saveState()
     hl.notification.create({ text = "Layout: " .. l.label, duration = 1200, icon = "info" })
-end
-
-function M.cycle(step)
-    local w = hl.get_active_workspace()
-    if not w then
-        return
-    end
-    local cur = BY_KEY[state[tostring(w.id)] or ""]
-    local i = cur and cur.index or 0
-    M.set(LAYOUTS[(i - 1 + step) % #LAYOUTS + 1].key)
 end
 
 return M
