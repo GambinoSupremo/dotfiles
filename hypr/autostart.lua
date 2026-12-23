@@ -23,8 +23,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd([[bash -lc "sleep 5 && signal-desktop --password-store=gnome-libsecret"]], { workspace = "12" })
     -- Sone starts later so it stacks under Signal (master appends new windows).
     hl.exec_cmd([[bash -lc "sleep 10 && sone"]], { workspace = "12" })
-    -- Obsidian opens quietly on Philips ws 3 so Sync and the note trackers run all day.
-    hl.exec_cmd([[bash -lc "sleep 5 && obsidian"]], { workspace = "13 silent" })
+    -- Obsidian starts at login so Sync and the note trackers run all day.
+    hl.exec_cmd([[bash -lc "sleep 5 && obsidian"]])
     -- Tuta starts hidden in the tray (-a) so mail notifications stay live.
     hl.exec_cmd([[bash -lc "sleep 8 && tutanota-desktop -a"]])
 end)

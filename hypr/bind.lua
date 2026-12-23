@@ -51,7 +51,6 @@ local function summon(class, cmd)
         hl.dispatch(hl.dsp.exec_cmd(cmd))
     end
 end
--- Autostart puts Obsidian on Philips ws 3.
 local obsidian = summon("md.obsidian.Obsidian", "obsidian")
 hl.bind(mod .. " + SHIFT + O", obsidian, { description = "Obsidian" })
 -- Web apps (nixos-config home/apps/webapps.nix); window class is FFPWA-<id>.
