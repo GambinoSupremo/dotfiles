@@ -230,6 +230,14 @@ hl.window_rule({
     no_anim = true,
 })
 
+-- Opens with the game, so it must never take focus from it (workspace 11 = the Philips "1").
+hl.window_rule({
+    name = "deadlock-coach",
+    match = { class = "^local\\.DeadlockCoach$" },
+    workspace = "11 silent",
+    no_initial_focus = true,
+})
+
 -- Webcam bubble (`webcam` toggle): small, on top, bottom-right, never takes focus.
 hl.window_rule({
     name = "webcam-bubble",

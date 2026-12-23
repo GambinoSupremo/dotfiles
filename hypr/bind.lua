@@ -69,6 +69,7 @@ hl.bind(mod .. " + ALT + E", hl.dsp.exec_cmd("noctalia msg panel-open launcher /
 hl.bind(mod .. " + ALT + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind(mod .. " + ALT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"), { description = "Clipboard history" })
 hl.bind(mod .. " + ALT + R", hl.dsp.exec_cmd("systemctl --user restart noctalia.service"), { description = "Restart Noctalia" })
+hl.bind(mod .. " + ALT + G", hl.dsp.exec_cmd("deadlock-coach-panel"), { description = "Deadlock Coach panel over the game" })
 -- Notifications (Hyprland only): act on the newest, clear, Do Not Disturb.
 hl.bind(mod .. " + comma", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"), { description = "Open newest notification" })
 hl.bind(mod .. " + SHIFT + comma", hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { description = "Clear notifications" })
