@@ -79,7 +79,7 @@ hl.bind(mod .. " + CTRL + comma", hl.dsp.exec_cmd("noctalia msg notification-dnd
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --copy-to-clipboard --no-pipe-to-command"), { description = "Copy a screenshot region" })
 hl.bind("Print", hl.dsp.exec_cmd("sysmenu capture"), { description = "Capture menu" })
 
--- Screen zoom around the cursor (`zoom` script in nixos-config capture-tools.nix).
+-- Screen zoom around the cursor (`zoom` script in nixos-config window-tools.nix).
 hl.bind(mod .. " + ALT + equal", hl.dsp.exec_cmd("zoom in"), { repeating = true, description = "Zoom in" })
 hl.bind(mod .. " + ALT + minus", hl.dsp.exec_cmd("zoom out"), { repeating = true, description = "Zoom out" })
 hl.bind(mod .. " + ALT + 0", hl.dsp.exec_cmd("zoom reset"), { description = "Zoom reset" })
