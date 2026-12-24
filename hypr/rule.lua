@@ -40,7 +40,7 @@ hl.window_rule({
 -- (Deadlock is deadlock.exe), and native Linux games use their own class (dota2).
 hl.window_rule({
     name = "steam-games",
-    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$" },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2|gamescope)$" },
     monitor = displays.main .. " silent",
     workspace = "2 silent",
     no_follow_mouse = true,
@@ -63,7 +63,7 @@ hl.window_rule({
 -- Super+Ctrl+arrow to another monitor, lets go.
 hl.window_rule({
     name = "steam-games-confine",
-    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$", fullscreen = true },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2|gamescope)$", fullscreen = true },
     confine_pointer = true,
 })
 
@@ -74,7 +74,7 @@ hl.window_rule({
 -- "broken" (Proton placeholder) then flips to "Launcher".
 hl.window_rule({
     name = "steam-games-launcher-float",
-    match = { class = "^(steam_app_.*|.*\\.exe|dota2)$", title = "^(Launcher|broken)$" },
+    match = { class = "^(steam_app_.*|.*\\.exe|dota2|gamescope)$", title = "^(Launcher|broken)$" },
     float = true,
     fullscreen = false,
 })
