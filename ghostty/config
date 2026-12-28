@@ -24,6 +24,11 @@ confirm-close-surface = false
 # Theme changes still reload live, just without the "reloaded" toast.
 app-notifications = no-config-reload
 
+# Pop up when a command that ran 30 seconds or more ends while I'm in another window.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 30s
+
 # Cursor
 cursor-style = block
 cursor-style-blink = true
