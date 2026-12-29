@@ -29,6 +29,7 @@ hl.bind(mod .. " + SHIFT + slash", hl.dsp.exec_cmd("keybinds"), { description = 
 hl.bind(mod .. " + ALT + T", hl.dsp.exec_cmd("theme"), { description = "Theme picker" })
 hl.bind(mod .. " + ALT + SHIFT + T", hl.dsp.exec_cmd("theme next"), { description = "Next theme" })
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("dictate toggle"), { description = "Dictation (start/stop)" })
+hl.bind(mod .. " + ALT + D", hl.dsp.exec_cmd("voice-note toggle"), { description = "Voice note for the journal" })
 -- Hold Right Alt to dictate, release to type it (Hyprland only). Using it as a modifier
 -- starts a short recording too.
 hl.bind("Alt_R", hl.dsp.exec_cmd("dictate start"), { non_consuming = true, description = "Dictation (hold Right Alt)" })
