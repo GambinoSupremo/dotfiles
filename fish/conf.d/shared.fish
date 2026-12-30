@@ -2,6 +2,8 @@
 status is-interactive; or return
 
 set -g fish_greeting ""
+# The default match background hides the text in some themes.
+set -g fish_color_search_match --reverse
 fish_add_path -g ~/.local/bin
 
 # Homebrew PATH on Apple Silicon Macs (no-op on Linux).

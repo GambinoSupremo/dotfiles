@@ -7,9 +7,6 @@ hl.on("hyprland.start", function()
     -- Prefer the Hyprland portal stack; normally systemd/dbus activation should handle it.
     -- Do NOT manually start xdg-desktop-portal-wlr for this profile.
 
-    -- GTK dark mode
-    hl.exec_cmd([[gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark']])
-
     -- Set X11 primary output for older XWayland fullscreen apps / some Steam titles
     -- xrandr needs the connector name, so resolve the Alienware's at runtime.
     hl.exec_cmd(([[bash -lc 'sleep 2 && out=$(hyprctl monitors -j | jq -r --arg m %q ".[] | select(.model == \$m) | .name") && xrandr --output "$out" --primary']]):format(displays.mainModel))
